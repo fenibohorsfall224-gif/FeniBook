@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FeniBook - Green Edition - 2 Options</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#e8f5e9;color:#111}
+body.dark{background:#0f1f12;color:#e8f5e9}
+body.dark .card,body.dark .topbar,body.dark .bottom-nav,body.dark .two-options{background:#1a2e1d;color:#e8f5e9}
+body.dark input,body.dark select{background:#2a422e;color:#e8f5e9;border-color:#3a5a3e}
+button{cursor:pointer;border:none}
+.topbar{background:#ffffff;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;position:sticky;top:0;z-index:99;box-shadow:0 1px 4px rgba(0,100,0,.15)}
+.logo{font-size:28px;font-weight:900;color:#00a651}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,100,0,.1)}
+.avatar{width:36px;height:36px;border-radius:50%;background:#00a651;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+input,select{width:100%;padding:11px;border:1px solid #b9e2c0;border-radius:8px;margin:6px 0;outline:none;font-size:15px;background:#f6fff7}
+input:focus{border-color:#00a651}
+.btn-blue{background:#00a651;color:#fff;padding:11px;border-radius:8px;width:100%;font-weight:800;font-size:16px}
+.btn-green{background:#00c853;color:#fff;padding:11px;border-radius:8px;width:100%;font-weight:800}
+.btn-gray{background:#d9f2de;padding:8px 12px;border-radius:6px;font-weight:700;color:#00602c}
+.layout{max-width:600px;margin:0 auto;padding:10px}
+.page{display:none}.page.active{display:block}
+/* === 2 OPTIONS BAR === */
+.two-options{display:flex;gap:8px;background:#fff;padding:6px;border-radius:14px;border:2px solid #00a651;margin-bottom:12px;position:sticky;top:60px;z-index:90}
+.two-options button{flex:1;padding:12px;border-radius:10px;font-weight:900;font-size:16px;background:#d9f2de;color:#00602c}
+.two-options button.active{background:#00a651;color:#fff}
+.stories{display:flex;gap:8px;overflow-x:auto}
+.story{min-width:100px;height:160px;border-radius:10px;background:#00a651;color:#fff;display:flex;align-items:end;padding:8px;font-size:13px;font-weight:700;position:relative;overflow:hidden;border:2px solid #00a651}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story b{position:relative;text-shadow:0 1px 3px #000}
+.post-actions{display:flex;justify-content:space-around;border-top:1px solid #d9f2de;margin-top:8px;padding-top:8px}
+.post-actions button{background:none;font-weight:700;color:#00602c}
+.item{border:1px solid #b9e2c0;border-radius:10px;overflow:hidden;margin-bottom:10px}
+.item img{width:100%;height:140px;object-fit:cover}
+.item div{padding:8px}
+/* === MENU GRID INSIDE OPTION 2 === */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.menu-item{background:#fff;border:1.5px solid #b9e2c0;border-radius:14px;padding:14px;text-align:left}
+body.dark .menu-item{background:#1a2e1d}
+.menu-item .ico{font-size:26px;display:block;margin-bottom:6px}
+.menu-item b{font-size:15px}.menu-item p{font-size:12px;color:#777;margin-top:3px}
+.back-btn{background:#00a651;color:#fff;padding:9px 16px;border-radius:20px;font-weight:800;margin-bottom:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #b9e2c0}
+.bottom-nav button{background:none;font-size:22px}
+.bottom-nav button.active{color:#00a651}
+a{color:#00a651}
+hr{border-color:#d9f2de}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE - SAME -->
+<div id="loginPage" class="layout" style="max-width:420px;padding-top:40px">
+  <h1 style="text-align:center;color:#00a651;font-size:52px">feniBook</h1>
+  <p style="text-align:center;margin:6px 0 14px;color:#00602c;font-weight:700">💚 Connect with friends and the world.</p>
+  <div class="card">
+    <input id="loginEmail" placeholder="Email or Phone">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button class="btn-blue" onclick="login()">Log In</button>
+    <p style="text-align:center;margin:10px 0"><a href="#" onclick="alert('Check your email for reset link')">Forgotten password?</a></p>
+    <hr><br>
+    <button class="btn-green" onclick="showSignup()">Create New Account</button>
+  </div>
+  <div class="card" id="signupBox" style="display:none">
+    <h3 style="color:#00a651">Sign Up</h3>
+    <input id="suName" placeholder="Full Name e.g. Feni Horsfall">
+    <input id="suEmail" placeholder="Email or Phone">
+    <input id="suPass" type="password" placeholder="New Password">
+    <button class="btn-green" onclick="signup()">Sign Up</button>
+    <button class="btn-gray" style="width:100%;margin-top:6px" onclick="hideSignup()">Cancel</button>
+  </div>
+  <p style="text-align:center;font-size:13px;color:#666">Demo: Sign up first, then login with same details.</p>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+  <div class="topbar">
+    <div class="logo" onclick="showMain('home')">feniBook 💚</div>
+    <div style="display:flex;gap:6px">
+      <button class="btn-gray" onclick="toggleDark()" id="darkBtn">🌙 Dark</button>
+      <button class="btn-gray" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- === ONLY 2 OPTIONS === -->
+    <div class="two-options">
+      <button id="btnHome" class="active" onclick="showMain('home')">🏠 HOME</button>
+      <button id="btnMenu" onclick="showMain('menu')">☰ MENU • All Features</button>
+    </div>
+
+    <!-- ============ OPTION 1: HOME ============ -->
+    <div id="mainHome">
+      <div class="card"><div class="stories"><div class="story"><img src="https://picsum.photos/200/300?1"><b>+ Create Story</b></div><div class="story"><img src="https://picsum.photos/200/300?2"><b>Ada</b></div><div class="story"><img src="https://picsum.photos/200/300?3"><b>Chinedu</b></div><div class="story"><img src="https://picsum.photos/200/300?4"><b>Mary</b></div></div></div>
+      <div class="card"><div style="display:flex;gap:8px"><div class="avatar" id="myAvatar">F</div><input id="postInput" placeholder="What's on your mind?"></div><button class="btn-blue" style="margin-top:8px" onclick="addPost()">Post</button></div>
+      <div id="feedPosts"></div>
+      <div class="card" style="text-align:center"><p>More features dey for MENU 👉</p><button class="btn-blue" onclick="showMain('menu')">Open MENU ☰</button></div>
+    </div>
+
+    <!-- ============ OPTION 2: MENU - ALL FEATURES INSIDE ============ -->
+    <div id="mainMenu" class="hidden">
+      <!-- MENU GRID -->
+      <div id="menuGrid">
+        <div class="card" style="text-align:center"><div class="avatar" style="width:70px;height:70px;font-size:26px;margin:0 auto" id="menuAvatar">F</div><h3 id="menuName" style="color:#00a651;margin-top:6px">Feni Bo Horsfall</h3><p id="menuEmail" style="color:#777;font-size:13px"></p></div>
+        <div class="menu-grid">
+          <button class="menu-item" onclick="openFeature('profile')"><span class="ico">👤</span><b>Profile</b><p>Your bio, photos, posts</p></button>
+          <button class="menu-item" onclick="openFeature('friends')"><span class="ico">👥</span><b>Friends</b><p>Requests & Suggestions</p></button>
+          <button class="menu-item" onclick="openFeature('messenger')"><span class="ico">💬</span><b>Messenger</b><p>Chat, Voice & Video</p></button>
+          <button class="menu-item" onclick="openFeature('reels')"><span class="ico">🎬</span><b>Reels</b><p>Short videos</p></button>
+          <button class="menu-item" onclick="openFeature('groups')"><span class="ico">👨‍👩‍👧</span><b>Groups</b><p>Join & Create</p></button>
+          <button class="menu-item" onclick="openFeature('pages')"><span class="ico">📄</span><b>Pages</b><p>Business Pages</p></button>
+          <button class="menu-item" onclick="openFeature('marketplace')"><span class="ico">🛒</span><b>Marketplace</b><p>Buy & Sell</p></button>
+          <button class="menu-item" onclick="openFeature('events')"><span class="ico">📅</span><b>Events</b><p>Birthday, Party</p></button>
+          <button class="menu-item" onclick="openFeature('watch')"><span class="ico">📺</span><b>Watch / Live</b><p>Videos & Go Live</p></button>
+          <button class="menu-item" onclick="openFeature('ads')"><span class="ico">📢</span><b>Ads</b><p>Promote Business</p></button>
+        </div>
+      </div>
+
+      <!-- ALL FEATURE PAGES - HIDDEN UNTIL YOU TAP MENU ITEM -->
+      <button class="back-btn hidden" id="backBtn" onclick="backToMenu()">← Back to Menu</button>
+
+      <div id="profile" class="page"><div class="card" style="text-align:center"><div class="avatar" style="width:80px;height:80px;font-size:28px;margin:0 auto" id="profileAvatar">F</div><h2 id="profileName" style="margin-top:8px;color:#00a651">Feni Bo Horsfall</h2><p id="profileEmail" style="color:#666"></p><p style="margin:8px 0">Port Harcourt • Developer • DeutschHomes 💚</p><button class="btn-gray" onclick="editProfile()">✏️ Edit Profile</button></div></div>
+
+      <div id="friends" class="page"><div class="card"><h3 style="color:#00a651">Friend Requests</h3><div id="friendList"></div></div></div>
+
+      <div id="messenger" class="page"><div class="card"><h3>💬 Messenger</h3><div id="chatBox" style="background:#e8f5e9;padding:10px;border-radius:8px;min-height:80px;margin:8px 0">Ada: Hey, you see the house? 🏠</div><div style="display:flex;gap:6px"><input id="chatInput" placeholder="Type message..."><button class="btn-blue" style="width:90px" onclick="sendChat()">Send</button></div></div></div>
+
+      <div id="reels" class="page"><div class="card"><h3>🎬 Reels</h3><div class="item"><img src="https://picsum.photos/600/300?10"><div><b>Funny Reel 🔥</b><p>12K views • 💚 1.2K</p></div></div><div class="item"><img src="https://picsum.photos/600/300?11"><div><b>Dance Reel 💃</b><p>8K views • 💚 900</p></div></div></div></div>
+
+      <div id="groups" class="page"><div class="card"><h3>Groups</h3><input id="groupInput" placeholder="New group name"><button class="btn-blue" style="margin-top:6px" onclick="createGroup()">+ Create Group</button><div id="groupList" style="margin-top:8px"></div></div></div>
+
+      <div id="pages" class="page"><div class="card"><h3>Pages</h3><p><b>DeutschHomes</b> - 12K Likes</p><button class="btn-blue" style="margin-top:6px" onclick="alert('Liked DeutschHomes!')">Like Page</button><input id="pageInput" placeholder="Your Page name" style="margin-top:10px"><button class="btn-blue" style="margin-top:6px" onclick="createPage()">Create Page</button></div></div>
+
+      <div id="marketplace" class="page"><div class="card"><h3>🛒 Marketplace</h3><div class="item"><img src="https://picsum.photos/600/300?20"><div><b>iPhone 13</b><p>₦450,000 • Port Harcourt</p><button class="btn-blue" onclick="alert('Chat seller opened')">Chat Seller</button></div></div><input id="sellName" placeholder="Item to sell"><input id="sellPrice" placeholder="Price"><button class="btn-blue" onclick="sellItem()">List Item</button></div></div>
+
+      <div id="events" class="page"><div class="card"><h3>📅 Events</h3><input id="eventName" placeholder="Event name"><input type="date" id="eventDate"><button class="btn-blue" onclick="createEvent()">+ Create Event</button><div id="eventList"></div></div></div>
+
+      <div id="watch" class="page"><div class="card" style="background:#0f1f12;color:#fff;text-align:center"><p>🟢 LIVE NOW</p><h2>Feni Live</h2><button class="btn-blue" style="margin-top:8px" onclick="alert('You are LIVE!')">▶️ Go Live</button></div><div class="card"><h3>📺 Watch</h3><img src="https://picsum.photos/600/300?30" style="width:100%;border-radius:8px"><b>Funny Video 😂 - 10K views</b></div></div>
+
+      <div id="ads" class="page"><div class="card"><h3>📢 Ads Manager</h3><input id="adTitle" placeholder="Ad Title"><input id="adBudget" placeholder="Budget e.g. ₦5000"><button class="btn-blue" onclick="createAd()">Run Ad 🚀</button><p id="adResult" style="margin-top:8px;color:#00a651;font-weight:700"></p></div></div>
+
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="active" id="navHome" onclick="showMain('home')">🏠<br><span style="font-size:11px">HOME</span></button>
+    <button id="navMenu" onclick="showMain('menu')">☰<br><span style="font-size:11px">MENU</span></button>
+  </div>
+  <div style="height:60px"></div>
+</div>
+
+<script>
+let posts=[{n:"Ada Eze",t:"Just moved to Berlin! Thanks DeutschHomes 🏠",img:"https://picsum.photos/600/350?21",likes:124,cmts:["Congrats! 🎉"]},{n:"Feni Bo Horsfall",t:"I built my own Facebook with HTML, CSS & JS! 💚",img:"https://picsum.photos/600/350?22",likes:256,cmts:["Genius!"]}];
+let groups=["Port Harcourt Buy & Sell","Nigerian Developers"];
+function showSignup(){document.getElementById('signupBox').style.display='block'}
+function hideSignup(){document.getElementById('signupBox').style.display='none'}
+function signup(){let n=document.getElementById('suName').value.trim(),e=document.getElementById('suEmail').value.trim(),p=document.getElementById('suPass').value; if(!n||!e||!p) return alert('Fill all fields'); localStorage.setItem('feniUser',JSON.stringify({name:n,email:e,pass:p})); alert('Account Created! Now Login'); hideSignup();}
+function login(){let e=document.getElementById('loginEmail').value.trim(),p=document.getElementById('loginPass').value; let u=JSON.parse(localStorage.getItem('feniUser')||'null'); if(!u && e && p){u={name:"Feni Bo Horsfall",email:e,pass:p}; localStorage.setItem('feniUser',JSON.stringify(u));} if(!u||u.email!==e||u.pass!==p) return alert('Wrong email or password. Sign up first!'); document.getElementById('loginPage').style.display='none'; document.getElementById('app').style.display='block'; document.getElementById('profileName').innerText=u.name; document.getElementById('profileEmail').innerText=u.email; document.getElementById('menuName').innerText=u.name; document.getElementById('menuEmail').innerText=u.email; document.getElementById('profileAvatar').innerText=u.name[0]; document.getElementById('myAvatar').innerText=u.name[0]; document.getElementById('menuAvatar').innerText=u.name[0]; if(localStorage.getItem('feniDark')==='1'){document.body.classList.add('dark'); document.getElementById('darkBtn').innerText='☀️ Light';} renderFeed(); renderFriends(); renderGroups();}
+function logout(){document.getElementById('app').style.display='none'; document.getElementById('loginPage').style.display='block';}
+function toggleDark(){let d=document.body.classList.toggle('dark'); localStorage.setItem('feniDark',d?'1':'0'); document.getElementById('darkBtn').innerText=d?'☀️ Light':'🌙 Dark';}
+// === 2 OPTIONS LOGIC ===
+function showMain(which){
+  document.getElementById('mainHome').classList.toggle('hidden', which!=='home');
+  document.getElementById('mainMenu').classList.toggle('hidden', which!=='menu');
+  document.getElementById('btnHome').classList.toggle('active', which==='home');
+  document.getElementById('btnMenu').classList.toggle('active', which==='menu');
+  document.getElementById('navHome').classList.toggle('active', which==='home');
+  document.getElementById('navMenu').classList.toggle('active', which==='menu');
+  if(which==='menu') backToMenu();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openFeature(id){
+  document.getElementById('menuGrid').style.display='none';
+  document.getElementById('backBtn').classList.remove('hidden');
+  document.querySelectorAll('#mainMenu .page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0});
+}
+function backToMenu(){
+  document.getElementById('menuGrid').style.display='grid';
+  document.getElementById('backBtn').classList.add('hidden');
+  document.querySelectorAll('#mainMenu .page').forEach(p=>p.classList.remove('active'));
+}
+function renderFeed(){document.getElementById('feedPosts').innerHTML=posts.map((p,i)=>`<div class="card"><b>${p.n}</b><p style="margin:6px 0">${p.t}</p><img src="${p.img}" style="width:100%;border-radius:8px"><p style="margin-top:6px">💚 ${p.likes} • 💬 ${p.cmts.length}</p><div class="post-actions"><button onclick="likePost(${i},this)">👍 Like</button><button onclick="document.getElementById('cmt-${i}').focus()">💬 Comment</button><button onclick="alert('Shared!')">↗️ Share</button></div>${p.cmts.map(c=>`<p style="background:#e8f5e9;padding:6px 10px;border-radius:12px;margin:4px 0;font-size:14px">${c}</p>`).join('')}<div style="display:flex;gap:6px;margin-top:6px"><input id="cmt-${i}" placeholder="Write comment..."><button class="btn-blue" style="width:80px" onclick="addComment(${i})">Send</button></div></div>`).join('');}
+function addPost(){let v=document.getElementById('postInput').value.trim(); if(!v)return alert('Write something'); let u=JSON.parse(localStorage.getItem('feniUser')); posts.unshift({n:u?u.name:'You',t:v,img:"https://picsum.photos/600/350?"+Math.floor(Math.random()*99),likes:0,cmts:[]}); document.getElementById('postInput').value=''; renderFeed();}
+function likePost(i,b){posts[i].likes++; b.innerText='💚 Liked'; renderFeed();}
+function addComment(i){let el=document.getElementById('cmt-'+i); if(!el.value.trim())return; posts[i].cmts.push(el.value); renderFeed();}
+function renderFriends(){document.getElementById('friendList').innerHTML=['Ada Eze','Mary Johnson','John Doe'].map(n=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #d9f2de"><b>${n}</b><button class="btn-blue" style="width:auto;padding:6px 12px" onclick="this.innerText='Accepted ✅'">Confirm</button></div>`).join('');}
+function sendChat(){let v=document.getElementById('chatInput').value; if(!v)return; document.getElementById('chatBox').innerHTML+=`<p style="text-align:right"><b>You:</b> ${v}</p>`; document.getElementById('chatInput').value='';}
+function renderGroups(){document.getElementById('groupList').innerHTML=groups.map(g=>`<p style="padding:8px;background:#e8f5e9;border-radius:8px;margin:4px 0">${g} <button class="btn-blue" style="width:auto;padding:5px 10px;float:right" onclick="alert('Joined ${g}')">Join</button></p>`).join('');}
+function createGroup(){let v=document.getElementById('groupInput').value.trim(); if(!v)return; groups.unshift(v); renderGroups(); alert('Group Created: '+v);}
+function createPage(){let v=document.getElementById('pageInput').value; if(!v)return; alert('Page Created: '+v);}
+function sellItem(){let n=document.getElementById('sellName').value,p=document.getElementById('sellPrice').value; if(!n||!p)return alert('Fill item + price'); alert('Listed: '+n+' for '+p+' 🛒');}
+function createEvent(){let n=document.getElementById('eventName').value,d=document.getElementById('eventDate').value; if(!n)return; document.getElementById('eventList').innerHTML+=`<p style="padding:8px;background:#e8f5e9;border-radius:8px;margin:4px 0"><b>${n}</b> - ${d} <button class="btn-blue" style="width:auto;padding:5px 10px">Going ✅</button></p>`;}
+function createAd(){let t=document.getElementById('adTitle').value,b=document.getElementById('adBudget').value; if(!t)return; document.getElementById('adResult').innerText='✅ Ad Running: '+t+' | Budget: '+(b||'₦5000')+' | Reach ~5,000 people';}
+function editProfile(){let n=prompt('New Name:',document.getElementById('profileName').innerText); if(n){document.getElementById('profileName').innerText=n; document.getElementById('profileAvatar').innerText=n[0]; document.getElementById('menuName').innerText=n; document.getElementById('menuAvatar').innerText=n[0];}}
+</script>
+</body>
+</html>
